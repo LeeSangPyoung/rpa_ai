@@ -1,0 +1,8 @@
+playwright
+playwright-stealth
+streamlit
+apscheduler
+keyring
+requests
+jinja2
+pyinstaller

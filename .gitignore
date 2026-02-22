@@ -1,0 +1,33 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs & Output
+logs/
+output/
+*.log
+nohup.out
+
+# Data (credentials, experience cache)
+data/
+*.db
+*.sqlite
+
+# Screenshots
+rpa_error_*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp

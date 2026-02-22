@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>RPA 실행 보고서 - {{ task_name }}</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #333; }
+        h1 { color: #1a73e8; border-bottom: 2px solid #1a73e8; padding-bottom: 10px; }
+        .summary { background: #f8f9fa; border-radius: 8px; padding: 20px; margin: 20px 0; }
+        .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .summary-item { display: flex; }
+        .summary-label { font-weight: bold; min-width: 80px; color: #666; }
+        .status-success { color: #0d9488; font-weight: bold; }
+        .status-failed { color: #dc2626; font-weight: bold; }
+        .steps { margin: 20px 0; }
+        .step { padding: 8px 16px; margin: 4px 0; background: #f0f7ff; border-left: 3px solid #1a73e8; border-radius: 0 4px 4px 0; }
+        .error-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .error-box pre { white-space: pre-wrap; font-size: 12px; color: #991b1b; }
+        .code-block { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+        .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; color: #9ca3af; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>RPA 실행 보고서</h1>
+
+    <div class="summary">
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span class="summary-label">작업명</span>
+                <span>{{ task_name }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">상태</span>
+                <span class="status-{{ status }}">{{ status | upper }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">URL</span>
+                <span>{{ url }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">스케줄</span>
+                <span>{{ schedule or '즉시 실행' }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">생성</span>
+                <span>{{ created_at }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">실행</span>
+                <span>{{ executed_at or '-' }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">완료</span>
+                <span>{{ completed_at or '-' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <h2>업무 목표</h2>
+    <p>{{ goal }}</p>
+
+    {% if error %}
+    <h2>에러 내용</h2>
+    <div class="error-box">
+        <pre>{{ error }}</pre>
+    </div>
+    {% endif %}
+
+    {% if output %}
+    <h2>실행 결과</h2>
+    <pre>{{ output }}</pre>
+    {% endif %}
+
+    {% if code %}
+    <h2>실행 코드</h2>
+    <pre class="code-block">{{ code }}</pre>
+    {% endif %}
+
+    <div class="footer">
+        RPA Agent 자동 생성 보고서 | {{ report_time }}
+    </div>
+</body>
+</html>
